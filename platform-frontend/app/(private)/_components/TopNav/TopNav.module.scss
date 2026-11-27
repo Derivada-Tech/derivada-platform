@@ -1,0 +1,87 @@
+.root {
+	display: contents;
+}
+
+
+.topbar {
+    background-color: var(--topbar-bg) !important; // Força a cor clara no light mode
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+    
+    // Força o espaçamento nos itens da esquerda (Início, Empregados...)
+    :global(.nav-items-class) { // Tente descobrir a classe interna ou use seletores genéricos
+        gap: 24px !important;
+        margin-left: 40px;
+    }
+}
+
+.topbarInner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 72px;
+}
+
+.navItems {
+    display: flex;
+    gap: 24px; 
+    align-items: center;
+    margin-left: 40px; 
+}
+
+.navLink {
+    color: var(--foreground);
+    font-size: 14px;
+    font-weight: 500;
+    
+    &:hover {
+        color: var(--primary-yellow);
+    }
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: transparent !important;
+}
+
+.session {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.2;
+    margin-right: 4px;
+}
+
+.sessionName {
+    color: var(--foreground);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sessionContext {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+	.session {
+		align-items: flex-start;
+		margin-right: 0;
+	}
+
+	.logoutBtn {
+		width: 100%;
+		min-width: 0;
+		justify-content: center;
+		padding: 0 0.875rem;
+		aspect-ratio: auto;
+	}
+}

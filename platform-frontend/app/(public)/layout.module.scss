@@ -1,0 +1,129 @@
+.shell {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background:
+		radial-gradient(circle at 0% 50%, rgba(253, 216, 53, 0.06), transparent 35%),
+		radial-gradient(circle at 100% 100%, rgba(253, 216, 53, 0.04), transparent 40%),
+		var(--background);
+	transition: background 0.3s ease;
+}
+
+.topbar {
+	/* Dark nav in both themes — match inner NavBar */
+	--foreground: var(--nav-fg);
+	--text-muted: var(--nav-fg-muted);
+	--on-surface: var(--nav-fg);
+	--on-surface-variant: var(--nav-fg-muted);
+	--surface-container: rgba(255, 255, 255, 0.08);
+	--surface-container-high: rgba(255, 255, 255, 0.14);
+	--outline-variant: var(--nav-border);
+
+	border-bottom: 1px solid var(--nav-border);
+	background: var(--nav-bg);
+	backdrop-filter: blur(8px);
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	transition: background-color 0.3s ease;
+}
+
+.topbarInner {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 0 var(--container-margin);
+	height: 72px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.topbarActions {
+	display: flex;
+	align-items: center;
+	gap: var(--space-md);
+}
+
+.brand {
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: 22px;
+	letter-spacing: -0.02em;
+	color: var(--primary-yellow);
+}
+
+.support {
+	font-size: 14px;
+	color: var(--text-muted);
+	transition: color 0.15s ease;
+}
+
+.support:hover {
+	color: var(--foreground);
+}
+
+.main {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 4rem 1rem;
+}
+
+.footer {
+	border-top: 1px solid var(--border);
+	background: var(--background);
+}
+
+.footerInner {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding:2rem var(--space-lg) var(--container-margin);
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	font-size: 13px;
+	color: var(--text-muted);
+	justify-content: space-between;
+}
+
+.footerLinks {
+	color: var(--text-muted);
+	flex: 1;
+	display: flex;
+	justify-content: center;
+	gap: 20px;
+}
+
+.footerLinks a {
+	transition: color 0.15s ease;
+	white-space: nowrap;
+}
+
+.footerLinks a:hover {
+	color: var(--foreground);
+}
+
+.copy {
+	white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+	.topbarInner,
+	.footerInner {
+		padding-left: var(--space-md);
+		padding-right: var(--space-md);
+	}
+
+	.footerInner {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--space-md);
+	}
+
+	.footerLinks {
+		justify-content: flex-start;
+		flex-wrap: wrap;
+		gap: var(--space-md);
+	}
+}

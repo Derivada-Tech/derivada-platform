@@ -1,0 +1,438 @@
+.processor {
+	margin-bottom: 1.25rem;
+	overflow: hidden;
+	border: 1px solid var(--border);
+	border-radius: 0.75rem;
+	background: var(--card-bg);
+	box-shadow: var(--card-shadow);
+}
+
+.header,
+.resultsHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1.25rem 1.5rem;
+	border-bottom: 1px solid var(--border);
+}
+
+.title,
+.resultsTitle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0;
+	color: var(--foreground);
+	font: 700 1rem/1.2 var(--font-display);
+}
+
+.subtitle,
+.resultsSubtitle {
+	margin: 0.375rem 0 0;
+	color: var(--text-muted);
+	font: 400 0.8125rem/1.4 var(--font-inter);
+}
+
+.uploadCard {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	padding: 1.25rem 1.5rem;
+}
+
+.uploadActions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.debugToggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: var(--text-muted);
+	font: 400 0.875rem/1.2 var(--font-inter);
+	cursor: pointer;
+
+	input {
+		width: 1rem;
+		height: 1rem;
+		accent-color: var(--primary-yellow);
+		cursor: pointer;
+	}
+}
+
+.processingHint {
+	margin: 0;
+	color: var(--text-muted);
+	font: 400 0.8125rem/1.4 var(--font-inter);
+}
+
+.errorPanel {
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	margin: 0 1.5rem 1.25rem;
+	padding: 0.875rem 1.125rem;
+	border: 1px solid var(--error);
+	border-radius: 0.625rem;
+	background: var(--error-container);
+	color: var(--on-error-container);
+	font: 500 0.875rem/1.4 var(--font-inter);
+}
+
+.resultsCard,
+.debugCard {
+	border-top: 1px solid var(--border);
+}
+
+.resultsCount {
+	color: var(--text-muted);
+	font: 600 0.8125rem/1.2 var(--font-inter);
+}
+
+.emptyState {
+	margin: 0;
+	padding: 1.5rem;
+	color: var(--text-muted);
+	font: 400 0.875rem/1.4 var(--font-inter);
+}
+
+.reviewTableWrap {
+	overflow-x: auto;
+}
+
+.reviewTable {
+	width: 100%;
+	min-width: 58rem;
+	border-collapse: collapse;
+
+	th,
+	td {
+		padding: 0.875rem 1rem;
+		border-bottom: 1px solid var(--border);
+		text-align: left;
+		vertical-align: middle;
+	}
+
+	th {
+		background: var(--table-header-bg);
+		color: var(--table-header-color);
+		font: 700 0.75rem/1.2 var(--font-inter);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+
+	td {
+		color: var(--foreground);
+		font: 500 0.8125rem/1.35 var(--font-inter);
+	}
+
+	tbody tr {
+		background: var(--card-bg);
+		transition: background 0.15s ease;
+	}
+}
+
+.needsReviewRow {
+	background: color-mix(in srgb, var(--warning) 10%, var(--card-bg)) !important;
+}
+
+.descriptionCell {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	min-width: 16rem;
+	max-width: 28rem;
+}
+
+.foundBadge,
+.reviewBadge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	width: fit-content;
+	padding: 0.25rem 0.5rem;
+	border-radius: var(--radius-full);
+	font: 700 0.6875rem/1.2 var(--font-inter);
+}
+
+.foundBadge {
+	background: color-mix(in srgb, var(--success) 14%, transparent);
+	color: var(--success);
+}
+
+.reviewBadge {
+	background: color-mix(in srgb, var(--warning) 16%, transparent);
+	color: var(--warning);
+}
+
+.numberInput,
+.unitInput,
+.moneyInput {
+	width: 100%;
+	height: 2.375rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--input-bg);
+	color: var(--foreground);
+	font: 600 0.8125rem/1.2 var(--font-inter);
+	outline: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+	&:focus {
+		border-color: var(--primary-yellow);
+		box-shadow: 0 0 0 0.1875rem color-mix(in srgb, var(--primary-yellow) 18%, transparent);
+	}
+}
+
+.numberInput,
+.moneyInput {
+	max-width: 7.5rem;
+	padding: 0 0.625rem;
+	text-align: right;
+}
+
+.unitInput {
+	max-width: 5.5rem;
+	padding: 0 0.625rem;
+	text-transform: lowercase;
+}
+
+.priceSkeleton {
+	display: inline-flex;
+	width: 6.5rem;
+	height: 2rem;
+	border-radius: var(--radius);
+	background: linear-gradient(
+		90deg,
+		var(--surface-container-low) 0%,
+		var(--surface-container-high) 50%,
+		var(--surface-container-low) 100%
+	);
+	background-size: 200% 100%;
+	animation: cadPulse 1.2s ease-in-out infinite;
+}
+
+.totalCell {
+	white-space: nowrap;
+	font-weight: 800 !important;
+}
+
+.deleteRowButton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--card-bg);
+	color: var(--text-muted);
+	cursor: pointer;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+	&:hover {
+		border-color: var(--error);
+		background: var(--error-container);
+		color: var(--on-error-container);
+	}
+}
+
+.reviewFooter {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 1rem;
+	flex-wrap: wrap;
+	padding: 1.25rem 1.5rem;
+	background: var(--surface-container-low);
+	border-top: 1px solid var(--border);
+}
+
+.footerMetric {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	min-width: 7.5rem;
+
+	span {
+		color: var(--text-muted);
+		font: 700 0.6875rem/1.2 var(--font-inter);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+
+	strong {
+		color: var(--foreground);
+		font: 800 1rem/1.2 var(--font-display);
+	}
+}
+
+.debugEmpty {
+	margin: 0;
+	padding: 1rem 1.5rem;
+	color: var(--text-muted);
+	font: 400 0.8125rem/1.4 var(--font-inter);
+}
+
+.layersBlock {
+	padding: 1.25rem 1.5rem 0;
+}
+
+.blockLabel {
+	display: block;
+	margin-bottom: 0.625rem;
+	color: var(--text-muted);
+	font: 600 0.6875rem/1.2 var(--font-inter);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.chip {
+	padding: 0.3125rem 0.75rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-full);
+	background: var(--input-bg);
+	color: var(--foreground);
+	font: 500 0.75rem/1.2 var(--font-inter);
+}
+
+.tableArea {
+	padding: 1.25rem 1.5rem;
+}
+
+@keyframes cadPulse {
+	0% {
+		background-position: 100% 0;
+	}
+
+	100% {
+		background-position: -100% 0;
+	}
+}
+
+@media (max-width: 40rem) {
+	.processor {
+		margin-bottom: 0;
+		border-radius: 0.625rem;
+	}
+
+	.header,
+	.resultsHeader {
+		padding: 1rem;
+	}
+
+	.title,
+	.resultsTitle {
+		font-size: 0.9375rem;
+	}
+
+	.uploadCard {
+		padding: 1rem;
+	}
+
+	.uploadActions,
+	.resultsHeader,
+	.reviewFooter {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.errorPanel {
+		margin: 0 1rem 1rem;
+	}
+
+	.reviewTableWrap {
+		overflow-x: visible;
+		padding: 0 1rem 1rem;
+	}
+
+	.reviewTable {
+		min-width: 0;
+
+		thead {
+			display: none;
+		}
+
+		tbody {
+			display: grid;
+			gap: 0.875rem;
+		}
+
+		tr {
+			display: grid;
+			gap: 0.75rem;
+			padding: 0.875rem;
+			border: 1px solid var(--border);
+			border-radius: 0.625rem;
+		}
+
+		td {
+			display: grid;
+			grid-template-columns: minmax(6.75rem, 38%) minmax(0, 1fr);
+			align-items: center;
+			gap: 0.75rem;
+			padding: 0;
+			border-bottom: 0;
+		}
+
+		td::before {
+			content: attr(data-label);
+			color: var(--text-muted);
+			font: 700 0.6875rem/1.2 var(--font-inter);
+			text-transform: uppercase;
+			letter-spacing: 0.04em;
+		}
+
+		td[data-label='Descrição'] {
+			grid-template-columns: 1fr;
+			align-items: stretch;
+		}
+
+		td[data-label='Descrição']::before {
+			margin-bottom: -0.25rem;
+		}
+	}
+
+	.descriptionCell {
+		min-width: 0;
+		max-width: none;
+	}
+
+	.numberInput,
+	.unitInput,
+	.moneyInput {
+		max-width: none;
+	}
+
+	.priceSkeleton {
+		width: 100%;
+		max-width: 9rem;
+	}
+
+	.deleteRowButton {
+		justify-self: end;
+	}
+
+	.tableArea,
+	.layersBlock,
+	.debugEmpty,
+	.emptyState {
+		padding-right: 1rem;
+		padding-left: 1rem;
+	}
+
+	.footerMetric {
+		min-width: 0;
+	}
+}

@@ -1,0 +1,306 @@
+$primary: var(--primary);
+$primary-hover: var(--primary-hover);
+$primary-tint: rgba(247, 211, 54, 0.15);
+$danger: var(--error);
+$success: var(--success);
+$bg-card: var(--card-bg);
+$bg-input: var(--input-bg);
+$bg-row-hover: var(--surface-container);
+$border: var(--border);
+$border-row: var(--border);
+$border-input: var(--border);
+$text-primary: var(--foreground);
+$text-secondary: var(--on-surface-variant);
+$text-muted: var(--text-muted);
+$text-faint: var(--on-surface-muted);
+$text-dim: var(--on-surface-muted);
+$text-th: var(--on-surface-muted);
+
+@mixin input-base {
+	background-color: var(--input-bg);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 10px 14px;
+	color: var(--foreground);
+	font-family: 'Inter', sans-serif;
+	font-size: 14px;
+	outline: none;
+	transition: all 0.2s ease;
+	width: 100%;
+	box-sizing: border-box;
+
+	&:focus {
+		border-color: var(--primary-yellow);
+		box-shadow: 0 0 0 2px rgba(242, 213, 34, 0.25);
+	}
+
+	&::placeholder {
+		color: var(--text-muted);
+	}
+}
+
+.page {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 40px 24px 60px;
+}
+
+.listCard {
+	background-color: var(--card-bg);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	overflow: hidden;
+	padding: var(--space-lg);
+	box-shadow: var(--card-shadow);
+	transition: background-color 0.3s ease;
+}
+
+.listHeader {
+	margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)) var(--space-lg);
+	padding: 20px 24px;
+	border-bottom: 1px solid var(--border);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.listTitle {
+	font-family: 'Roboto', sans-serif;
+	font-weight: 700;
+	font-size: 16px;
+	color: var(--foreground);
+	margin: 0;
+}
+
+.listActions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.searchWrap {
+	position: relative;
+}
+
+.searchIcon {
+	position: absolute;
+	left: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--text-muted);
+}
+
+.searchInput {
+	@include input-base;
+	padding-left: 32px;
+	width: 220px;
+}
+
+.addBtn {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	background-color: var(--primary-yellow);
+	border: none;
+	border-radius: 8px;
+	padding: 9px 16px;
+	font-family: 'Inter', sans-serif;
+	font-weight: 700;
+	font-size: 13px;
+	color: #000;
+	cursor: pointer;
+	transition: filter 0.2s ease;
+
+	&:hover {
+		filter: brightness(0.9);
+	}
+}
+
+.tableWrap {
+	overflow-x: auto;
+}
+
+.table {
+	width: 100%;
+	border-collapse: collapse;
+
+	thead tr {
+		border-bottom: 1px solid var(--border);
+		background-color: var(--input-bg);
+	}
+
+	th {
+		padding: 12px 16px;
+		text-align: left;
+		font-family: 'Inter', sans-serif;
+		font-weight: 600;
+		font-size: 11px;
+		color: var(--text-muted);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	tbody tr {
+		border-bottom: 1px solid var(--border);
+		transition: background 0.15s ease;
+
+		&:hover {
+			background-color: var(--input-bg);
+		}
+	}
+}
+
+.empty {
+	padding: 32px;
+	text-align: center;
+	color: var(--text-muted);
+	font-family: 'Inter', sans-serif;
+	font-size: 14px;
+}
+
+.tdNum,
+.tdMain,
+.tdSub {
+	padding: 13px 16px;
+	font-family: 'Inter', sans-serif;
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+.tdNum {
+	color: var(--text-muted);
+}
+
+.tdMain {
+	color: var(--foreground);
+	font-weight: 600;
+}
+
+.tdSub {
+	color: $text-muted;
+}
+
+.tdActions {
+	padding: 12px 16px;
+}
+
+.actionsGroup {
+	display: flex;
+	gap: 8px;
+}
+
+.footer {
+	text-align: center;
+	font-family: 'Inter', sans-serif;
+	font-size: 12px;
+	color: var(--text-muted);
+	margin-top: 40px;
+}
+
+// Buttons
+.btnCancel {
+	font-family: 'Inter', sans-serif;
+	font-weight: 600;
+	font-size: 14px;
+	color: var(--foreground);
+	background: transparent;
+	border: 1.5px solid var(--border);
+	border-radius: 8px;
+	padding: 11px 32px;
+	cursor: pointer;
+	transition: all 0.15s ease;
+
+	&:hover {
+		background: var(--input-bg);
+		border-color: var(--foreground);
+	}
+}
+
+.btnSave {
+	font-family: 'Inter', sans-serif;
+	font-weight: 700;
+	font-size: 14px;
+	color: #121212;
+	background: var(--primary-yellow);
+	border: none;
+	border-radius: 8px;
+	padding: 11px 32px;
+	cursor: pointer;
+	transition: background 0.2s;
+
+	&:hover {
+		filter: brightness(0.9);
+	}
+}
+
+.iconBtn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.iconBtnEdit {
+	color: var(--primary-yellow);
+	background:rgba(247, 211, 54, 0.1);
+	border: 1px solid rgba(247, 211, 54, 0.3);
+
+	&:hover {
+		background: rgba(247, 211, 54, 0.2)
+	}
+}
+
+.iconBtnDelete {
+	color: #e05c5c;
+	background: rgba(224, 92, 92, 0.1);
+	border: 1px solid rgba(224, 92, 92, 0.3);
+
+	&:hover {
+		background: rgba(224, 92, 92, 0.2);
+	}
+}
+
+@media (max-width: 48rem) {
+	.page {
+		padding: 1.5rem 0.5rem 2.5rem;
+	}
+
+	.listCard {
+		padding: 1rem;
+	}
+
+	.listHeader {
+		margin: -1rem -1rem 1rem;
+		padding: 1rem;
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.listActions,
+	.searchWrap,
+	.searchInput,
+	.addBtn {
+		width: 100%;
+	}
+
+	.tableWrap {
+		margin: 0 -0.5rem;
+		padding: 0 0.5rem;
+	}
+
+	.table {
+		min-width: 42rem;
+	}
+
+	.footer {
+		margin-top: 1.5rem;
+	}
+}

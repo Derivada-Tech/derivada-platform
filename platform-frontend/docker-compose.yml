@@ -1,0 +1,33 @@
+# Standalone frontend stack.
+#
+# Joins the SAME docker network as the backend so Next.js can reach the API by
+# its service name (`api:8080`) over the internal network. Only the frontend is
+# published to the host; the backend stays internal.
+#
+# The backend stack OWNS/creates `derivada_net`; here it's `external`, so start
+# the backend first:
+#   (cd ../platform-backend && docker compose up -d)
+#   docker compose up -d --build
+#   # open http://localhost:3000
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://api:8080}
+    image: derivada-frontend:local
+    restart: unless-stopped
+    expose:
+      - "3000"
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    networks:
+      - derivada_net
+
+# Owned/created by the backend stack — referenced here as external by name.
+networks:
+  derivada_net:
+    external: true
+    name: derivada_net

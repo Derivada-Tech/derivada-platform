@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Backend/">
+    <Project Path="src/Backend/DerivadaTech.API/DerivadaTech.API.csproj" />
+    <Project Path="src/Backend/DerivadaTech.Application/DerivadaTech.Application.csproj" />
+    <Project Path="src/Backend/DerivadaTech.Domain/DerivadaTech.Domain.csproj" />
+    <Project Path="src/Backend/DerivadaTech.Infrastructure/DerivadaTech.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/DerivadaTech.Communication/DerivadaTech.Communication.csproj" />
+    <Project Path="src/Shared/DerivadaTech.Exceptions/DerivadaTech.Exceptions.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CommonTestUtillities/CommonTestUtillities.csproj" />
+    <Project Path="tests/DerivadaTech.Application.Tests/DerivadaTech.Application.Tests.csproj" />
+  </Folder>
+</Solution>

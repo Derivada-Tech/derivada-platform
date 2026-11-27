@@ -1,0 +1,22 @@
+@use '../services/services.module.scss';
+
+.clickableTitle {
+	cursor: pointer;
+}
+
+.titleLink {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+	text-align: left;
+}
+
+.titleButton {
+	@extend .titleLink;
+}

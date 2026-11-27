@@ -1,0 +1,611 @@
+$primary: var(--primary);
+$primary-hover: var(--primary-hover);
+$primary-tint: rgba(247, 211, 54, 0.15);
+$danger: var(--error);
+$success: var(--success);
+$info: var(--tertiary);
+$bg-card: var(--card-bg);
+$bg-input: var(--input-bg);
+$border: var(--border);
+$border-row: var(--border);
+$border-input: var(--border);
+$text-primary: var(--foreground);
+$text-secondary: var(--on-surface-variant);
+$text-muted: var(--text-muted);
+$text-faint: var(--on-surface-muted);
+$text-dim: var(--on-surface-muted);
+$text-th: var(--on-surface-muted);
+
+@mixin input-base {
+	background-color: $bg-input;
+	border: 1px solid $border-input;
+	border-radius: 8px;
+	padding: 10px 14px;
+	color: $text-primary;
+	font-family: 'Inter', sans-serif;
+	font-size: 14px;
+	outline: none;
+	transition: all 0.2s;
+	box-sizing: border-box;
+}
+
+.page {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 40px 24px 60px;
+}
+
+.formCard,
+.listCard {
+	background-color: $bg-card;
+	border: 1px solid $border;
+	border-radius: 12px;
+	padding: var(--space-lg);
+}
+
+.formCard {
+	padding: 32px;
+	margin-bottom: 32px;
+}
+
+.formTitle {
+	font-family: 'Roboto', sans-serif;
+	font-weight: 700;
+	font-size: 18px;
+	color: $text-primary;
+	margin-bottom: 28px;
+}
+
+.formBody,
+.multiSelect {
+	display: flex;
+	flex-direction: column;
+}
+
+.formBody {
+	gap: 22px;
+}
+
+.multiSelect {
+	gap: 10px;
+}
+
+.rowTop {
+	display: grid;
+	grid-template-columns: 1fr 1fr 200px;
+	gap: 22px;
+}
+
+.rowTopSingle {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 22px;
+}
+
+.row3 {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	gap: 22px;
+}
+
+.row1 {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 22px;
+}
+
+.textarea {
+	@include input-base;
+	width: 100%;
+	min-height: 90px;
+	resize: vertical;
+}
+
+.formActions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 12px;
+	padding-top: 8px;
+}
+
+.listCard {
+	overflow: hidden;
+}
+
+.listHeader {
+	margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)) var(--space-lg);
+	padding: 20px 24px;
+	border-bottom: 1px solid $border;
+}
+
+.listTop {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
+.listTitle {
+	font-family: 'Roboto', sans-serif;
+	font-weight: 700;
+	font-size: 16px;
+	color: $text-primary;
+	margin: 0;
+}
+
+.filters {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.searchWrap,
+.autocompleteWrap {
+	position: relative;
+}
+
+.searchIcon {
+	position: absolute;
+	left: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.input,
+.select,
+.searchInput {
+	@include input-base;
+}
+
+.input,
+.select {
+	width: 100%;
+}
+
+.input:focus,
+.select:focus {
+	border-color: $primary;
+	box-shadow: 0 0 0 3px $primary-tint;
+}
+
+.inputError,
+.inputError:focus,
+.selectError,
+.selectError:focus {
+	border-color: $danger;
+}
+
+.select {
+	cursor: pointer;
+	appearance: auto;
+}
+
+.searchInput {
+	padding-left: 30px;
+	width: 200px;
+}
+
+.filterSelect {
+	width: 180px;
+}
+
+.perPageSelect {
+	width: 70px;
+}
+
+.addBtn {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	background-color: $primary;
+	border: none;
+	border-radius: 8px;
+	padding: 9px 16px;
+	font-family: 'Inter', sans-serif;
+	font-weight: 700;
+	font-size: 13px;
+	color: #121212;
+	cursor: pointer;
+	transition: background 0.2s;
+
+	&:hover {
+		background-color: $primary-hover;
+	}
+}
+
+.tableWrap {
+	overflow-x: auto;
+}
+
+.table {
+	width: 100%;
+	border-collapse: collapse;
+
+	thead tr {
+		border-bottom: 1px solid $border;
+	}
+
+	th {
+		padding: 12px 16px;
+		text-align: left;
+		font-family: 'Inter', sans-serif;
+		font-weight: 600;
+		font-size: 11px;
+		color: $text-th;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	tbody tr {
+		border-bottom: 1px solid $border-row;
+		transition: background 0.15s;
+
+		&:hover {
+			background-color: $bg-input;
+		}
+	}
+}
+
+.empty {
+	padding: 32px;
+	text-align: center;
+	color: $text-dim;
+	font-family: 'Inter', sans-serif;
+	font-size: 14px;
+}
+
+.tdNum,
+.tdMain,
+.tdSub {
+	padding: 13px 16px;
+	font-family: 'Inter', sans-serif;
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+.tdNum {
+	color: $text-dim;
+}
+
+.tdMain {
+	color: $text-secondary;
+}
+
+.tdSub {
+	color: $text-muted;
+}
+
+.tdActions,
+.tdStatus {
+	padding: 12px 16px;
+}
+
+.actionsGroup {
+	display: flex;
+	gap: 8px;
+}
+
+.status {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 3px 10px;
+	border-radius: 20px;
+	font-family: 'Inter', sans-serif;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.statusInProgress {
+	background-color: rgba(74, 144, 226, 0.15);
+	color: $info;
+}
+
+.statusDone {
+	background-color: rgba(39, 174, 96, 0.15);
+	color: $success;
+}
+
+.statusPending {
+	background-color: rgba(242, 213, 34, 0.15);
+	color: $primary;
+}
+
+.statusCanceled {
+	background-color: rgba(224, 92, 92, 0.15);
+	color: $danger;
+}
+
+.pagination {
+	padding: 16px 24px;
+	border-top: 1px solid $border;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.pageBtns,
+.perPage {
+	display: flex;
+	align-items: center;
+}
+
+.pageBtns {
+	gap: 6px;
+}
+
+.perPage {
+	gap: 8px;
+}
+
+.perPageLabel {
+	font-family: 'Inter', sans-serif;
+	font-size: 12px;
+	color: $text-faint;
+}
+
+.footer {
+	text-align: center;
+	font-family: 'Inter', sans-serif;
+	font-size: 12px;
+	color: var(--text-muted);
+	margin-top: 40px;
+}
+
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.fieldLabel {
+	font-family: 'Inter', sans-serif;
+	font-weight: 400;
+	font-size: 13px;
+	color: $text-secondary;
+}
+
+.fieldError {
+	font-family: 'Inter', sans-serif;
+	font-size: 11px;
+	color: $danger;
+}
+
+.titleLink {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+	text-align: left;
+}
+
+.dropdown {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	background: $bg-input;
+	border: 1px solid $border-input;
+	z-index: 10;
+	border-radius: 8px;
+	max-height: 180px;
+	overflow-y: auto;
+	margin-top: 4px;
+}
+
+.dropdownItem {
+	padding: 10px 14px;
+	cursor: pointer;
+	color: $text-secondary;
+	border-bottom: 1px solid $border-input;
+	font-family: 'Inter', sans-serif;
+	font-size: 13px;
+
+	&:hover {
+		background: $border-input;
+	}
+}
+
+.taskDropdownItem {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	color: $text-primary;
+}
+
+.taskType {
+	font-size: 11px;
+	color: $text-muted;
+	background: $bg-card;
+	padding: 2px 8px;
+	border-radius: 12px;
+}
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.chip {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	background: rgba(242, 213, 34, 0.15);
+	border: 1px solid rgba(242, 213, 34, 0.3);
+	color: $primary;
+	padding: 6px 12px;
+	border-radius: 20px;
+	font-family: 'Inter', sans-serif;
+	font-size: 12px;
+}
+
+.chipRemove {
+	background: transparent;
+	border: none;
+	color: $primary;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	padding: 0;
+	opacity: 0.7;
+
+	&:hover {
+		opacity: 1;
+	}
+}
+
+.btnCancel,
+.btnSave {
+	font-family: 'Inter', sans-serif;
+	font-size: 14px;
+	border-radius: 8px;
+	padding: 10px 28px;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.btnCancel {
+	font-weight: 600;
+	color: $text-primary;
+	background: transparent;
+	border: 1.5px solid $text-primary;
+
+	&:hover {
+		background: rgba(255, 255, 255, 0.08);
+	}
+}
+
+.btnSave {
+	font-weight: 700;
+	color: #121212;
+	background: $primary;
+	border: none;
+
+	&:hover {
+		background: $primary-hover;
+	}
+}
+
+.iconBtn,
+.pageBtn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.iconBtn {
+	width: 28px;
+	height: 28px;
+}
+
+.iconBtnEdit {
+	color: $primary;
+	background: rgba(242, 213, 34, 0.0625);
+	border: 1px solid rgba(242, 213, 34, 0.25);
+
+	&:hover {
+		background: rgba(242, 213, 34, 0.125);
+	}
+}
+
+.iconBtnDelete {
+	color: $danger;
+	background: rgba(224, 92, 92, 0.0625);
+	border: 1px solid rgba(224, 92, 92, 0.25);
+
+	&:hover {
+		background: rgba(224, 92, 92, 0.125);
+	}
+}
+
+.pageBtn {
+	min-width: 30px;
+	height: 30px;
+	border: 1px solid $border-input;
+	background: transparent;
+	color: $text-muted;
+	font-family: 'Inter', sans-serif;
+	font-size: 13px;
+	padding: 0 6px;
+
+	&:hover:not(:disabled) {
+		background: $border;
+	}
+
+	&:disabled {
+		color: #444;
+		cursor: default;
+	}
+}
+
+.pageBtnActive {
+	border-color: $primary;
+	background: rgba(242, 213, 34, 0.125);
+	color: $primary;
+}
+
+@media (max-width: 820px) {
+	.page {
+		padding: 1.5rem 0.5rem 2.5rem;
+	}
+
+	.formCard,
+	.listCard {
+		padding: 1rem;
+	}
+
+	.formCard {
+		margin-bottom: 1rem;
+	}
+
+	.listHeader {
+		margin: -1rem -1rem 1rem;
+		padding: 1rem;
+	}
+
+	.listTop,
+	.filters,
+	.formActions,
+	.pagination {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.searchWrap,
+	.searchInput,
+	.filterSelect,
+	.addBtn,
+	.btnCancel,
+	.btnSave {
+		width: 100%;
+	}
+
+	.tableWrap {
+		margin: 0 -0.5rem;
+		padding: 0 0.5rem;
+	}
+
+	.table {
+		min-width: 48rem;
+	}
+
+	.rowTop,
+	.row3 {
+		grid-template-columns: 1fr;
+	}
+}

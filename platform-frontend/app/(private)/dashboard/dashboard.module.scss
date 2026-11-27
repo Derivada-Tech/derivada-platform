@@ -1,0 +1,449 @@
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xl);
+}
+
+.header {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xs);
+}
+
+.title {
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: 32px;
+	letter-spacing: -0.02em;
+	color: var(--on-surface);
+	display: flex;
+	align-items: center;
+	gap: var(--space-sm);
+}
+
+.bolt {
+	color: var(--primary);
+	display: inline-flex;
+}
+
+.subtitle {
+	color: var(--on-surface-variant);
+	font-size: 14px;
+}
+
+.metrics {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: var(--gutter);
+}
+
+.metricCard {
+	background: var(--surface-container);
+	border: 1px solid var(--outline-variant);
+	border-radius: var(--radius-md);
+	padding: var(--space-lg);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-md);
+	min-height: 128px;
+	min-width: 0;
+	justify-content: space-between;
+}
+
+.metricHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-sm);
+}
+
+.metricLabel {
+	font-size: 13px;
+	color: var(--on-surface-variant);
+}
+
+.metricIcon {
+	width: 36px;
+	height: 36px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--surface-container-high);
+	border-radius: var(--radius);
+	color: var(--primary);
+}
+
+.metricValue {
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: 32px;
+	color: var(--on-surface);
+	letter-spacing: -0.02em;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: var(--gutter);
+}
+
+.card {
+	background: var(--surface-container);
+	border: 1px solid var(--outline-variant);
+	border-radius: var(--radius-md);
+	padding: var(--space-lg);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-md);
+	min-width: 0;
+}
+
+.cardHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.cardTitle {
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: 18px;
+	color: var(--on-surface);
+}
+
+.cardLink {
+	color: var(--primary);
+	font-size: 13px;
+	font-weight: 600;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	transition: color 0.15s ease;
+}
+
+.cardLink:hover {
+	color: var(--primary-hover);
+}
+
+.tableWrap {
+	overflow-x: auto;
+	margin: 0 calc(-1 * var(--space-md));
+}
+
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+
+.table th,
+.table td {
+	padding: 14px var(--space-md);
+	text-align: left;
+}
+
+.table thead th {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--on-surface-variant);
+	border-bottom: 1px solid var(--outline-variant);
+}
+
+.table tbody tr {
+	border-bottom: 1px solid var(--outline-variant);
+	transition: background-color 0.15s ease;
+}
+
+.table tbody tr:last-child {
+	border-bottom: none;
+}
+
+.table tbody tr:hover {
+	background: var(--surface-container-high);
+}
+
+.muted {
+	color: var(--on-surface-variant);
+}
+
+.titleLink {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-xs);
+	font-weight: 600;
+	color: var(--primary);
+	text-align: left;
+	transition: color 0.15s ease;
+}
+
+.titleLink:hover {
+	color: var(--primary-hover);
+}
+
+.value {
+	font-weight: 600;
+	color: var(--on-surface);
+}
+
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px;
+	border-radius: 9999px;
+	font-size: 12px;
+	font-weight: 500;
+	border: 1px solid transparent;
+}
+
+.chipDot {
+	width: 6px;
+	height: 6px;
+	border-radius: 9999px;
+	background: currentColor;
+}
+
+.chip-in-progress {
+	background: rgba(34, 211, 238, 0.1);
+	color: var(--tertiary);
+	border-color: rgba(34, 211, 238, 0.3);
+}
+
+.chip-done {
+	background: rgba(74, 222, 128, 0.1);
+	color: var(--success);
+	border-color: rgba(74, 222, 128, 0.3);
+}
+
+.chip-pending {
+	background: rgba(250, 204, 21, 0.1);
+	color: var(--warning);
+	border-color: rgba(250, 204, 21, 0.3);
+}
+
+.chip-canceled {
+	background: rgba(248, 113, 113, 0.1);
+	color: var(--error);
+	border-color: rgba(248, 113, 113, 0.3);
+}
+
+.actions {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-sm);
+}
+
+.actionBtn {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 48px;
+	padding: 0 var(--space-md);
+	border-radius: var(--radius);
+	font-weight: 600;
+	font-size: 14px;
+	border: 1px solid var(--outline-variant);
+	background: var(--surface-container-high);
+	color: var(--on-surface);
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+	text-align: left;
+}
+
+.actionBtn:hover {
+	border-color: var(--outline-strong);
+	background: var(--surface-container-highest);
+}
+
+.actionPrimary {
+	background: var(--primary);
+	border-color: var(--primary);
+	color: var(--on-primary);
+}
+
+.actionPrimary:hover {
+	background: var(--primary-hover);
+	border-color: var(--primary-hover);
+}
+
+.actionTertiary {
+	border-color: rgba(74, 222, 128, 0.35);
+	color: var(--success);
+}
+
+.actionSecondary {
+	border-color: rgba(34, 211, 238, 0.35);
+	color: var(--tertiary);
+}
+
+.legend {
+	border-top: 1px solid var(--outline-variant);
+	padding-top: var(--space-md);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-sm);
+}
+
+.legendTitle {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--on-surface-variant);
+}
+
+.legendList {
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 13px;
+	color: var(--on-surface);
+}
+
+.legendList li {
+	display: flex;
+	align-items: center;
+	gap: var(--space-sm);
+}
+
+.legendDot {
+	width: 8px;
+	height: 8px;
+	border-radius: 9999px;
+	display: inline-block;
+}
+
+@media (max-width: 1024px) {
+	.metrics {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 720px) {
+	.page {
+		gap: var(--space-lg);
+	}
+
+	.title {
+		font-size: 1.625rem;
+		align-items: flex-start;
+	}
+
+	.subtitle {
+		font-size: 0.8125rem;
+	}
+
+	.metrics {
+		gap: var(--space-sm);
+	}
+
+	.metricCard {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-rows: auto auto;
+		gap: 0.25rem 0.375rem;
+		padding: 0.625rem;
+		min-height: auto;
+	}
+
+	.metricHead {
+		display: contents;
+	}
+
+	.metricLabel {
+		grid-column: 1;
+		grid-row: 1;
+		font-size: 0.75rem;
+		line-height: 1.3;
+		min-width: 0;
+	}
+
+	.metricIcon {
+		grid-column: 2;
+		grid-row: 1;
+		width: 1.75rem;
+		height: 1.75rem;
+		align-self: start;
+	}
+
+	.metricIcon svg {
+		width: 1rem;
+		height: 1rem;
+	}
+
+	.metricValue {
+		grid-column: 1 / -1;
+		grid-row: 2;
+		font-size: 1.5rem;
+	}
+
+	.card {
+		padding: var(--space-md);
+		gap: var(--space-sm);
+	}
+
+	.cardTitle {
+		font-size: 1.0625rem;
+	}
+
+	.cardLink {
+		font-size: 0.8125rem;
+	}
+
+	.cardHeader {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: var(--space-xs);
+	}
+
+	.actions {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-sm);
+	}
+
+	.actionBtn {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		text-align: left;
+		gap: var(--space-sm);
+		min-height: 3.25rem;
+		padding: 0 var(--space-md);
+		font-size: 0.875rem;
+		line-height: 1.35;
+	}
+
+	.actionBtn span {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.actionBtn svg {
+		flex-shrink: 0;
+		width: 1.125rem;
+		height: 1.125rem;
+	}
+
+	.legendTitle {
+		font-size: 0.6875rem;
+	}
+
+	.legendList {
+		font-size: 0.8125rem;
+	}
+
+	.tableWrap {
+		margin: 0;
+	}
+
+	.table {
+		min-width: 40rem;
+	}
+}
